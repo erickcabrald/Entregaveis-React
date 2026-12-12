@@ -1,16 +1,60 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Entregável 04 - Gerenciador de Tarefas
 
-Currently, two official plugins are available:
+Projeto desenvolvido para a disciplina de Desenvolvimento em React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sobre o projeto
 
-## React Compiler
+O projeto consiste em um gerenciador de tarefas desenvolvido com React. É possível adicionar, concluir e remover tarefas, além de acompanhar a quantidade de atividades pendentes e concluídas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- CSS
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Funcionalidades
+
+- Adicionar tarefas.
+- Concluir e desfazer tarefas.
+- Remover tarefas.
+- Contabilizar tarefas pendentes e concluídas.
+- Atualizar o título da aba do navegador.
+- Contar o tempo de permanência na página.
+
+## Conceitos praticados
+
+- useState
+- useEffect
+- Props
+- Lifting State Up
+- Renderização de listas com map()
+- Atualização de arrays com map(), filter() e spread operator.
+- Cleanup de efeitos colaterais com clearInterval().
+
+## Reflexão
+
+### 1. O que acontece se omitirmos o array de dependências do useEffect?
+
+Quando omitimos o array de dependências, o useEffect é executado depois de cada renderização do componente.
+
+Isso pode causar problemas de desempenho e até loops infinitos, dependendo do que estiver sendo executado dentro do efeito.
+
+Quando utilizamos um array vazio ([]), o efeito é executado na montagem do componente e sua limpeza acontece quando ele é desmontado.
+
+Quando informamos dependências, o efeito é executado novamente quando alguma delas muda.
+
+### 2. Como funciona o fluxo de dados no lifting state up?
+
+O lifting state up consiste em elevar o estado de um componente filho para um componente pai, permitindo que outros componentes filhos compartilhem os mesmos dados.
+
+No projeto, o componente App controla a lista de tarefas e envia os dados para o componente Lista através de props.
+
+Já o componente Formulario recebe uma função do componente App para solicitar a adição de uma nova tarefa.
+
+Dessa forma, os dados fluem do componente pai para os filhos através de props, enquanto os eventos e solicitações dos filhos são enviados ao pai através de funções.
+
+## Autor
+
+Desenvolvido como atividade acadêmica.

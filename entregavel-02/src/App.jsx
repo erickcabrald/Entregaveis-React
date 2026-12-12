@@ -1,122 +1,104 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+
+import Button from "./components/Button/Button";
+import Badge from "./components/Badge/Badge";
+import Input from "./components/Input/Input";
+import Card from "./components/Card/Card";
+import Alert from "./components/Alert/Alert";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [nome, setNome] = useState("");
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="min-h-screen bg-gray-100">
+      <header className="bg-gray-900 text-white py-10 px-6 text-center">
+        <h1 className="text-3xl font-bold mb-2">
+          Biblioteca de Componentes UI
+        </h1>
+
+        <p className="text-gray-400">
+          Componentes reutilizáveis com React e Tailwind CSS
+        </p>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-10 space-y-8">
+        {/* Botões */}
+        <Card
+          titulo="Button"
+          descricao="Botões reutilizáveis com diferentes variações visuais."
         >
-          Count is {count}
-        </button>
-      </section>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary">Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="danger">Danger</Button>
+          </div>
+        </Card>
 
-      <div className="ticks"></div>
+        {/* Badges */}
+        <Card
+          titulo="Badge"
+          descricao="Etiquetas para identificar estados e informações."
+        >
+          <div className="flex flex-wrap gap-3">
+            <Badge variant="success">Sucesso</Badge>
+            <Badge variant="error">Erro</Badge>
+            <Badge variant="warning">Atenção</Badge>
+            <Badge variant="info">Informação</Badge>
+          </div>
+        </Card>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {/* Input */}
+        <Card
+          titulo="Input"
+          descricao="Campo de entrada que recebe propriedades para personalização."
+        >
+          <div className="max-w-md space-y-4">
+            <Input
+              label="Nome completo"
+              placeholder="Digite seu nome"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+            />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <p className="text-sm text-gray-500">
+              Nome digitado: {nome || "Nenhum nome informado"}
+            </p>
+          </div>
+        </Card>
+
+        {/* Alertas */}
+        <Card
+          titulo="Alert"
+          descricao="Mensagens que apresentam diferentes tipos de notificações."
+        >
+          <div className="space-y-3">
+            <Alert variant="success">Operação realizada com sucesso!</Alert>
+
+            <Alert variant="error">
+              Ocorreu um erro ao realizar a operação.
+            </Alert>
+
+            <Alert variant="warning">
+              Atenção! Verifique as informações antes de continuar.
+            </Alert>
+          </div>
+        </Card>
+
+        {/* Card */}
+        <Card
+          titulo="Card"
+          descricao="Componente reutilizável que organiza conteúdos em blocos visuais."
+        >
+          <Badge variant="success">Componente ativo</Badge>
+        </Card>
+      </main>
+
+      <footer className="bg-gray-900 text-gray-400 text-center py-6">
+        <p>Atividade de Desenvolvimento em React</p>
+        <p className="text-sm mt-1">Desenvolvido por Erick Cabral</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;
