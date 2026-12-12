@@ -1,0 +1,16 @@
+
+.header {
+  background-color: #14532d;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.header h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.header p {
+  color: #dcfce7;
+}

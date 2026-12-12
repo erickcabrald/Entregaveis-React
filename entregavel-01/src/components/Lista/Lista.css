@@ -1,0 +1,21 @@
+
+.lista {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.lista h2 {
+  color: #166534;
+  margin-bottom: 15px;
+}
+
+.lista ul {
+  padding-left: 25px;
+}
+
+.lista li {
+  color: #4b5563;
+  margin-bottom: 10px;
+}
