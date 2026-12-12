@@ -1,16 +1,37 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Biblioteca de Componentes UI
 
-Currently, two official plugins are available:
+## Sobre o projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Projeto desenvolvido como atividade prática da disciplina de Desenvolvimento em React, com o objetivo de criar uma biblioteca de componentes reutilizáveis utilizando React e Tailwind CSS.
 
-## React Compiler
+## Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript (JSX)
+- Vite
+- Tailwind CSS
 
-## Expanding the ESLint configuration
+## Componentes desenvolvidos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Button:** botões com variantes primary, secondary e danger.
+- **Badge:** etiquetas com variantes success, error, warning e info.
+- **Input:** campo de entrada personalizável por props.
+- **Card:** cartão reutilizável para organização de conteúdos.
+- **Alert:** alertas com variantes success, error e warning.
+
+## Reflexão
+
+### Quais as vantagens e desvantagens de usar Tailwind CSS em vez de arquivos CSS tradicionais na componentização do React?
+
+Uma das principais vantagens do Tailwind CSS é permitir a estilização diretamente nos componentes através de classes utilitárias. Isso facilita a criação de interfaces, evita a necessidade de criar vários arquivos CSS e permite visualizar os estilos diretamente no JSX.
+
+Outra vantagem é a padronização visual, pois o Tailwind oferece classes prontas para cores, espaçamentos, tamanhos e outros estilos.
+
+Como desvantagem, o código JSX pode ficar com muitas classes, dificultando a leitura em componentes maiores. Além disso, é necessário conhecer as classes disponíveis do Tailwind, o que pode exigir um período de adaptação.
+
+Já o CSS tradicional permite separar melhor a estrutura e a estilização, mas pode exigir mais arquivos e manutenção manual das classes.
+
+## Autor
+
+Erick Cabral

@@ -1,16 +1,51 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# ShopStore - Carrinho de Compras
 
-Currently, two official plugins are available:
+## Sobre o projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Aplicação desenvolvida como atividade prática da disciplina de Desenvolvimento em React, com o objetivo de trabalhar gerenciamento de estado, eventos e imutabilidade utilizando React e Tailwind CSS.
 
-## React Compiler
+O projeto simula uma pequena loja virtual, permitindo adicionar produtos ao carrinho, alterar quantidades, remover itens e finalizar uma compra.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- React
+- JavaScript (JSX)
+- Vite
+- Tailwind CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Funcionalidades
+
+- Listagem de produtos.
+- Adicionar produtos ao carrinho.
+- Remover produtos do carrinho.
+- Aumentar e diminuir quantidades.
+- Cálculo automático do valor total.
+- Feedback visual ao adicionar produtos.
+- Checkout com validação do nome.
+- Contador interativo utilizando useState.
+
+## Conceitos aplicados
+
+- useState para gerenciamento de estado.
+- Eventos onClick e onSubmit.
+- Spread operator.
+- Método map() para renderização de listas.
+- Método filter() para remoção de produtos.
+- Método reduce() para cálculo dos valores.
+- Validação de formulários.
+- Renderização condicional.
+
+## Reflexão
+
+### Por que não devemos mutar o estado diretamente e qual a importância do spread operator no React?
+
+Não devemos modificar o estado diretamente porque o React precisa identificar quando os dados são alterados para atualizar a interface. Quando modificamos um array ou objeto diretamente, sua referência permanece a mesma, podendo impedir que o React identifique corretamente a mudança.
+
+O spread operator permite criar uma nova cópia do array ou objeto, preservando os dados anteriores e adicionando ou modificando apenas as informações necessárias.
+
+Por exemplo, ao utilizar [...carrinho, item], criamos um novo array contendo os itens anteriores e o novo produto. Dessa forma, o React consegue identificar a alteração e atualizar a interface corretamente.
+
+## Autor
+
+Erick Cabral
